@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Full Transparent All with Visible Background Image Animation & Academic Sections</title>
+<style>
+  /* Body setup for full viewport, no overflow, transparent background */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: transparent;
+    font-family: Arial, sans-serif;
+  }
+  /* Background Image - visible with fade transition */
+  .background {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('1.jpeg'); /* initial image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 1s ease;
+    opacity: 1;
+    z-index: 0;
+  }
+  /* Gradient overlay - rainbow colors, animated, transparent */
+  .gradient-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,0,255,0.4);
+    animation: bodyGradient 10s infinite linear;
+    z-index: 1;
+  }
+  /* Neon border with animated rainbow gradient, transparent */
+  .border {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    box-sizing: border-box;
+    border: 10px solid transparent;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(45deg, magenta, deeppink, red, purple);
+    border-image-repeat: stretch;
+    animation: borderPulse 10s infinite linear;
+    z-index: 2;
+  }
+  /* Main content container, transparent background, flex column center */
+  .content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  /* Title with neon glow animation, no transparency */
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #00ffff;
+    text-align: center;
+    text-shadow: 0 0 20px #00ffff, 0 0 30px #ff00ff;
+    animation: neonGlow 2s infinite alternate ease;
+  }
+  /* Main container for sections, transparent background */
+  .main-container {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    max-width: 1600px;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  /* Side sections transparent, flex column */
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 700px;
+    background-color: transparent;
+    padding: 10px;
+  }
+  /* Headers and titles within sections, neon glow */
+  .side-header {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #00ffff;
+    text-shadow: 0 0 20px #00ffff, 0 0 30px #ff00ff;
+    animation: neonGlow 2s infinite alternate ease;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00ffff;
+    text-shadow: 0 0 20px #00ffff, 0 0 30px #ff00ff;
+    animation: neonGlow 2s infinite alternate ease;
+  }
+  /* Sections container in each side for subjects/semesters */
+  .sections-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  /* Individual section transparent background */
+  .section {
+    background-color: transparent;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    text-align: center;
+  }
+  /* Sem container: fixed height, flex column, transparent */
+  .sem-container {
+    display: flex;
+    flex-direction: column;
+    height: 875px; /* Updated height to accommodate 5 years */
+    gap: 10px;
+  }
+  /* Year block with neon glow, transparent background, glow on hover */
+  .year-block {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+    transition: all 0.3s ease;
+    animation: neonGlow 2s infinite alternate ease;
+  }
+  /* Neon glow effect on hover for year blocks */
+  .year-block:hover {
+    box-shadow: 0 0 20px cyan, 0 0 30px magenta;
+    animation: neonGlow 2s infinite alternate ease;
+  }
+  /* Modal overlay for dialog, transparent background */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  /* Modal content with transparent background, neon glow */
+  .modal-content {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #ff00ff;
+    animation: neonGlow 2s infinite alternate ease;
+  }
+  /* Subjects grid transparent */
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  /* Subject links with neon glow, transparent background */
+  .subject-item {
+    background-color: transparent;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+    color: #00ffff;
+  }
+  .subject-item:hover {
+    background-color: rgba(255,255,255,0.1);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+  }
+  /* Close button neon, transparent background, with border */
+  .close-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: transparent;
+    color: #00ffff;
+    border: 2px solid #00ffff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+  }
+  .close-btn:hover {
+    background: rgba(0,255,255,0.2);
+    box-shadow: 0 0 20px #00ffff, 0 0 30px #ff00ff;
+    color: #ff00ff;
+  }
+  /* Responsive adjustments */
+  @media(max-width: 768px){
+    .main-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    .side {
+      width: 90%;
+    }
+  }
+  /* Neon glow keyframes */
+  @keyframes neonGlow {
+    0% {
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+    }
+    100% {
+      text-shadow: 0 0 20px #00ffff, 0 0 30px #ff00ff;
+    }
+  }
+  /* Gradient background animation for overlay (optional) */
+  @keyframes bodyGradient {
+    0% { background: rgba(255,0,255,0.4); }
+    8.33% { background: rgba(255,127,0,0.4); }
+    16.66% { background: rgba(255,255,0,0.4); }
+    25% { background: rgba(127,255,0,0.4); }
+    33.33% { background: rgba(0,255,127,0.4); }
+    41.66% { background: rgba(0,255,255,0.4); }
+    50% { background: rgba(0,127,255,0.4); }
+    58.33% { background: rgba(0,0,255,0.4); }
+    66.66% { background: rgba(127,0,255,0.4); }
+    75% { background: rgba(255,0,255,0.4); }
+    83.33% { background: rgba(255,0,127,0.4); }
+    91.66% { background: rgba(255,127,0,0.4); }
+    100% { background: rgba(255,0,255,0.4); }
+  }
+  /* Border pulse rainbow colors */
+  @keyframes borderPulse {
+    0% { border-color: rgba(255,0,255,0.8); }
+    8.33% { border-color: rgba(255,127,0,0.8); }
+    16.66% { border-color: rgba(255,255,0,0.8); }
+    25% { border-color: rgba(127,255,0,0.8); }
+    33.33% { border-color: rgba(0,255,127,0.8); }
+    41.66% { border-color: rgba(0,255,255,0.8); }
+    50% { border-color: rgba(0,127,255,0.8); }
+    58.33% { border-color: rgba(0,0,255,0.8); }
+    66.66% { border-color: rgba(127,0,255,0.8); }
+    75% { border-color: rgba(255,0,255,0.8); }
+    83.33% { border-color: rgba(255,0,127,0.8); }
+    91.66% { border-color: rgba(255,127,0,0.8); }
+    100% { border-color: rgba(255,0,255,0.8); }
+  }
+</style>
+</head>
+<body>
+  <!-- Background Image -->
+  <div class="background"></div>
+  <!-- Gradient overlay for rainbow effect -->
+  <div class="gradient-overlay"></div>
+  <!-- Neon border with animated rainbow pulse -->
+  <div class="border"></div>
+  <!-- Main content overlay (transparent background) -->
+  <div class="content">
+    <div class="title">Academic Year & Semester Sections with Hover and Click Effects at LPU Manila 2021-2025</div>
+    <div class="main-container">
+      <!-- LEFT SIDE -->
+      <div class="side" id="leftSide">
+        <div class="side-header">1st Year - 1st Sem</div>
+        <div class="section"><h4>1st Year 1st Sem</h4></div>
+        <div class="sections-column">
+          <div class="sem-container">
+            <div class="year-block" data-label="1st Year 1st Sem">1st Year 1st Sem</div>
+            <div class="year-block" data-label="2nd Year 1st Sem">2nd Year 1st Sem</div>
+            <div class="year-block" data-label="3rd Year 1st Sem">3rd Year 1st Sem</div>
+            <div class="year-block" data-label="4th Year 1st Sem">4th Year 1st Sem</div>
+            <div class="year-block" data-label="5th Year 1st Sem">5th Year 1st Sem</div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT SIDE -->
+      <div class="side" id="rightSide">
+        <div class="side-header">2nd Year - 2nd Sem</div>
+        <div class="section"><h4>1st Year 2nd Sem</h4></div>
+        <div class="sections-column">
+          <div class="sem-container">
+            <div class="year-block" data-label="1st Year 2nd Sem">1st Year 2nd Sem</div>
+            <div class="year-block" data-label="2nd Year 2nd Sem">2nd Year 2nd Sem</div>
+            <div class="year-block" data-label="3rd Year 2nd Sem">3rd Year 2nd Sem</div>
+            <div class="year-block" data-label="4th Year 2nd Sem">4th Year 2nd Sem</div>
+            <div class="year-block" data-label="5th Year 2nd Sem">5th Year 2nd Sem</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Dialog Modal -->
+  <div class="modal" id="dialogModal">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+<script>
+const yearBlocks = document.querySelectorAll('.year-block');
+const modal = document.getElementById('dialogModal');
+const modalContent = document.getElementById('modalContent');
+const subjectsMap = {
+  "1st Year 1st Sem": [
+    "Color Theory",
+    "Principles of Design",
+    "Freehand Drawing 1",
+    "Introduction to Multimedia Arts",
+    "The Life of Dr. Jose P. Laurel: Nationalist and Nation-Builder",
+    "Developing Reading Skills for Media and Communication Professionals"
+  ],
+  "1st Year 2nd Sem": [
+    "Basic Photography",
+    "Physical Activities Towards Health and Fitness 2",
+    "Theories of Arts and Design",
+    "Language Translation in Various Disciplines",
+    "Digital Sound Production",
+    "Business Ventures and Marketing in Multimedia"
+  ],
+  "2nd Year 1st Sem": [
+    "Creative Techniques in Photography",
+    "Basic Graphic Design (History and Appreciation)",
+    "Physical Activities Towards Health and Fitness 3",
+    "Readings in Philippine History",
+    "Pampropesyunal na Filipino",
+    "Literature of the World",
+    "Freehand Drawing 1",
+    "Advanced Illustration (Elective)"
+  ],
+  "2nd Year 2nd Sem": [
+    "Graphic Design with Typography and Layout",
+    "Design Profession Laws, Regulation, and Ethics",
+    "Physical Activities Towards Health and Fitness 4",
+    "Language Translation in Various Disciplines",
+    "Freehand Drawing 2",
+    "Theories of Arts and Design"
+  ],
+  "3rd Year 1st Sem": [
+    "Fundamentals of Film and Video Production",
+    "Post-Production Processes & Techniques",
+    "Multimedia Publishing",
+    "Research for Multimedia",
+    "2D Animation",
+    "Writing for New Media"
+  ],
+  "3rd Year 2nd Sem": [
+    "Desktop Publishing (New)",
+    "Fashion and Portrait Photography",
+    "Pag-aaral ng mga Katutubo sa Buong Disiplina",
+    "3-D Animation 1 (Modeling & Texturing)"
+  ],
+  "4th Year 1st Sem": [
+    "3D-Animation 2 (Rigging Animation & Rendering)",
+    "Designing for the Web",
+    "Project Management for Multimedia",
+    "National Service Training Program 1 (CWTS)"
+  ],
+  "4th Year 2nd Sem": [
+    "Interactive Media Design",
+    "Thesis / Capstone Project 1",
+    "Foundations of Game Art (Elective )",
+    "Portfolio and Design Exhibit",
+    "Multimedia Seminars",
+    "National Service Training Program 2 (CWTS)"
+  ],
+  "5th Year 1st Sem": [
+    "Interactive Game Production",
+    "Industrial Photography",
+    "Videography",
+    "Thesis Capstone Project 2"
+  ],
+  "5th Year 2nd Sem": [
+    "3D Animation 3",
+    "Logo Design & Development",
+    "3D Character Design",
+    "Internship"
+  ]
+};
+const specialSubjects = [
+  {
+    name: "Readings in Philippine History",
+    url: "https://ragesband1.github.io/May-20-2025-Readings-in-Philippine-History-Background-Blinks/"
+  },
+  {
+    name: "Pampropesyunal na Filipino",
+    url: "https://ragesband1.github.io/May-20-2025-Pampropesyunal-na-Filipino-Background-Blinks/"
+  }
+];
+const additionalSubjects = [
+  {
+    name: "Fundamentals of Film and Video Production",
+    url: "https://ragesband1.github.io/May-20-2025-Fundamentals-of-Film-and-Video-Production-Background-Links-/"
+  },
+  {
+    name: "Post-Production Processes & Techniques",
+    url: "https://ragesband1.github.io/May-20-2025-Post-Production-Processes-Techniques-Background-Links-/"
+  },
+  {
+    name: "Multimedia Publishing",
+    url: "https://ragesband1.github.io/May-20-2025-Multimedia-Publishing-Background-Blinks/"
+  },
+  {
+    name: "Research for Multimedia",
+    url: "https://ragesband1.github.io/May-20-2025-Research-for-Multimedia-Background-Blinks/"
+  },
+  {
+    name: "2D Animation",
+    url: "https://ragesband1.github.io/May-20-2025-2D-Animation-Background-Blinks/"
+  },
+  {
+    name: "Writing for New Media",
+    url: "https://ragesband1.github.io/May-20-2025-Writing-for-New-Media-Background-Blinks-/"
+  }
+];
+yearBlocks.forEach(b => {
+  b.addEventListener('click', () => {
+    modalContent.innerHTML = '';
+    const lbl = b.getAttribute('data-label');
+    const header = document.createElement('h2');
+    header.textContent = lbl;
+    modalContent.appendChild(header);
+    let subjects = [];
+    if (subjectsMap[lbl]) {
+      subjects = subjectsMap[lbl];
+    } else {
+      const spec = specialSubjects.find(s => s.name === lbl);
+      if (spec) subjects = [spec];
+      if (lbl === "Fundamentals of Film and Video Production") subjects = additionalSubjects;
+    }
+    if (subjects.length === 1 && subjects[0].url) {
+      const link = document.createElement('a');
+      link.className = 'subject-item';
+      link.href = subjects[0].url;
+      link.target = '_blank';
+      link.textContent = subjects[0].name;
+      link.onclick = e => { e.preventDefault(); window.open(subjects[0].url, '_blank'); };
+      modalContent.appendChild(link);
+    } else if (subjects.length > 0) {
+      const grid = document.createElement('div');
+      grid.className = 'subjects-grid';
+      subjects.forEach(sub => {
+        const link = document.createElement('a');
+        link.className = 'subject-item';
+        link.href = '#';
+        link.target = '_blank';
+        link.textContent = sub.name || sub;
+        link.onclick = e => {
+          e.preventDefault();
+          switch (sub) {
+            case 'Color Theory': window.open('https://ragesband1.github.io/May-20-2025-Color-Theory-Background-Blinks-/', '_blank'); break;
+            case 'Principles of Design': window.open('https://ragesband1.github.io/May-20-2025-Principles-of-Design-Background-Blinks-/', '_blank'); break;
+            case 'Freehand Drawing 1': window.open('https://ragesband1.github.io/May-20-2025-Freehand-Drawing-1-Background-Blinks/', '_blank'); break;
+            case 'Introduction to Multimedia Arts': window.open('https://ragesband1.github.io/May-20-2025-Introduction-to-Multimedia-Arts-Background-Blinks/', '_blank'); break;
+            case 'The Life of Dr. Jose P. Laurel: Nationalist and Nation-Builder': window.open('https://ragesband1.github.io/May-20-2025-The-Life-of-Dr.-Jose-P.-Laurel-Nationalist-and-Nation-Builder-Background-Blinks/', '_blank'); break;
+            case 'Developing Reading Skills for Media and Communication Professionals': window.open('https://ragesband1.github.io/May-20-2025-Developing-Reading-Skills-for-Media-and-Communication-Professionals-Background-Blinks-/', '_blank'); break;
+            case 'Creative Techniques in Photography': window.open('https://ragesband1.github.io/May-20-2025-Creative-Techniques-in-Photography-Background-Blinks-/', '_blank'); break;
+            case 'Basic Graphic Design (History and Appreciation)': window.open('https://ragesband1.github.io/May-20-2025-Basic-Graphic-Design-History-and-Appreciation-Background-Blinks/', '_blank'); break;
+            case 'Physical Activities Towards Health and Fitness 3': window.open('https://ragesband1.github.io/May-20-2025-Physical-Activities-Towards-Health-and-Fitness-3-Background-Blinks/', '_blank'); break;
+            case 'Readings in Philippine History': window.open('https://ragesband1.github.io/May-20-2025-Readings-in-Philippine-History-Background-Blinks-/', '_blank'); break;
+            case 'Pampropesyunal na Filipino': window.open('https://ragesband1.github.io/May-20-2025-Pampropesyunal-na-Filipino-Background-Blinks/', '_blank'); break;
+            case 'Literature of the World': window.open('https://ragesband1.github.io/May-20-2025-Literature-of-the-World-Background-Links/', '_blank'); break;
+            case 'Advanced Illustration (Elective)': window.open('https://ragesband1.github.io/May-20-2025-Advanced-Illustration-Elective-Background-Links/', '_blank'); break;
+            case 'Fundamentals of Film and Video Production': window.open('https://ragesband1.github.io/May-20-2025-Fundamentals-of-Film-and-Video-Production-Background-Links-/'); break;
+            case 'Post-Production Processes & Techniques': window.open('https://ragesband1.github.io/May-20-2025-Post-Production-Processes-Techniques-Background-Links-/'); break;
+            case 'Multimedia Publishing': window.open('https://ragesband1.github.io/May-20-2025-Multimedia-Publishing-Background-Blinks/'); break;
+            case 'Research for Multimedia': window.open('https://ragesband1.github.io/May-20-2025-Research-for-Multimedia-Background-Blinks/'); break;
+            case '2D Animation': window.open('https://ragesband1.github.io/May-20-2025-2D-Animation-Background-Blinks/'); break;
+            case 'Writing for New Media': window.open('https://ragesband1.github.io/May-20-2025-Writing-for-New-Media-Background-Blinks-/'); break;
+            case '3D-Animation 2 (Rigging Animation & Rendering)': window.open('https://ragesband1.github.io/May-20-2025-3D-Animation-2-Rigging-Animation-Rendering-Background-Blinks/'); break;
+            case 'Designing for the Web': window.open('https://ragesband1.github.io/May-20-2025-Designing-for-the-Web-Background-Blinks/'); break;
+            case 'Project Management for Multimedia': window.open('https://ragesband1.github.io/May-21-2025-Project-Management-for-Multimedia-Background-Blinks/'); break;
+            case 'National Service Training Program 1 (CWTS)': window.open('https://ragesband1.github.io/May-20-2025-National-Service-Training-Program-1-CWTS-Background-Blinks/'); break;
+            case 'Basic Photography': window.open('https://ragesband1.github.io/May-20-2025-Basic-Photography-Background-Blinks/'); break;
+            case 'Physical Activities Towards Health and Fitness 2': window.open('https://ragesband1.github.io/May-20-2025-Physical-Activities-Towards-Health-and-Fitness-2-Background-Blinks/'); break;
+            case 'Theories of Arts and Design': window.open('https://ragesband1.github.io/May-20-2025-Theories-of-Arts-and-Design-Background-Blinks-/'); break;
+            case 'Language Translation in Various Disciplines': window.open('https://ragesband1.github.io/May-20-2025-Pagsasaling-Wika-sa-Iba-t-Ibang-Disiplina-Background-Blinks-/', '_blank'); break;
+            case 'Digital Sound Production': window.open('https://ragesband1.github.io/May-20-2025-Digital-Sound-Production-Background-Blinks/'); break;
+            case 'Business Ventures and Marketing in Multimedia': window.open('https://ragesband1.github.io/May-20-2025-Business-Ventures-and-Marketing-in-Multimedia-Background-Blinks/'); break;
+            case 'Graphic Design with Typography and Layout': window.open('https://ragesband1.github.io/May-20-2025-Graphic-Design-with-Typography-and-Layout-Background-Blinks-/'); break;
+            case 'Design Profession Laws, Regulation, and Ethics': window.open('https://ragesband1.github.io/May-20-2025-Design-Profession-Laws-Regulation-and-Ethics-Background-Links/'); break;
+            case 'Physical Activities Towards Health and Fitness 4': window.open('https://ragesband1.github.io/May-20-2025-Physical-Activities-Towards-Health-and-Fitness-4-Background-Blinks/'); break;
+            case 'Freehand Drawing 2': window.open('https://ragesband1.github.io/May-20-2025-Freehand-Drawing-2-Background-Blinks/'); break;
+            case 'Desktop Publishing (New)': window.open('https://ragesband1.github.io/May-20-2025-Desktop-Publishing-New-Background-Blinks/'); break;
+            case 'Fashion and Portrait Photography': window.open('https://ragesband1.github.io/May-20-2025-Fashion-and-Portrait-Photography-Background-Blinks/'); break;
+            case 'Pag-aaral ng mga Katutubo sa Buong Disiplina': window.open('https://ragesband1.github.io/May-20-2025-Indigenous-Peoples-Studies-Across-Disciplines-Background-Blinks/', '_blank'); break;
+            case '3-D Animation 1 (Modeling & Texturing)': window.open('https://ragesband1.github.io/May-20-2025-3-D-Animation-1-Modeling-Texturing-Background-Blinks-/'); break;
+            case 'Interactive Media Design': window.open('https://ragesband1.github.io/May-21-2025-Interactive-Media-Design-Background-Blinks/'); break;
+            case 'Thesis / Capstone Project 1': window.open('https://ragesband1.github.io/May-20-2025-Thesis-Capstone-Project-1-Background-Blinks/'); break;
+            case 'Foundations of Game Art (Elective )': window.open('https://ragesband1.github.io/May-20-2025-Foundations-of-Game-Art-Elective-Background-Blinks/'); break;
+            case 'Portfolio and Design Exhibit': window.open('https://ragesband1.github.io/May-20-2025-Portfolio-and-Design-Exhibit-Background-Blinks/'); break;
+            case 'Multimedia Seminars': window.open('https://ragesband1.github.io/May-20-2025-Multimedia-Seminars-Background-Blinks/'); break;
+            case 'National Service Training Program 2 (CWTS)': window.open('https://ragesband1.github.io/May-21-2025-National-Service-Training-Program-2-CWTS-Background-Blinks/'); break;
+            case 'Interactive Game Production': window.open('https://ragesband2.github.io/August-2-2025-Interactive-Game-Production-Background-Blinks/', '_blank'); break;
+            case 'Industrial Photography': window.open('https://ragesband1.github.io/May-21-2025-Industrial-Photography-Background-Blinks-/', '_blank'); break;
+            case 'Videography': window.open('https://ragesband1.github.io/May-21-2025-Videography-Background-Blinks/', '_blank'); break;
+            case 'Thesis Capstone Project 2': window.open('https://ragesband2.github.io/August-2-2025-Thesis-Capstone-Project-2-Background-Blinks/', '_blank'); break;
+            case '3D Animation 3': window.open('https://ragesband2.github.io/August-2-2025-3D-Animation-3-Background-Blinks/', '_blank'); break;
+            case 'Logo Design & Development': window.open('https://ragesband2.github.io/August-2-2025-Logo-Design-Development-Background-Blinks/', '_blank'); break;
+            case '3D Character Design': window.open('https://ragesband2.github.io/August-2-2025-3D-Character-Design-Background-Blinks/', '_blank'); break;
+            case 'Internship': window.open('https://ragesband2.github.io/August-2-2025-Internship-Background-Blinks-/', '_blank'); break;
+            default: break;
+          }
+        };
+        grid.appendChild(link);
+      });
+      modalContent.appendChild(grid);
+    }
+    // Close button
+    const closeBtn = document.createElement('button');
+    closeBtn.textContent = 'Close';
+    closeBtn.className = 'close-btn';
+    closeBtn.onclick = () => { modal.style.display = 'none'; };
+    modalContent.appendChild(closeBtn);
+    modal.style.display = 'flex';
+  });
+});
+window.addEventListener('click', (e) => {
+  if (e.target === document.getElementById('dialogModal')) {
+    document.getElementById('dialogModal').style.display = 'none';
+  }
+});
+// Image slideshow for background
+const background = document.querySelector('.background');
+const totalImages = 15;
+let index = 1;
+function changeImages() {
+  setInterval(() => {
+    background.style.transition = 'opacity 1s ease';
+    background.style.opacity = 0;
+    setTimeout(() => {
+      background.style.backgroundImage = `url('${index}.jpeg')`;
+      background.style.opacity = 1;
+      index = (index % totalImages) + 1;
+    }, 1000);
+  }, 4000);
+}
+changeImages();
+</script>
+</body>
+</html>
